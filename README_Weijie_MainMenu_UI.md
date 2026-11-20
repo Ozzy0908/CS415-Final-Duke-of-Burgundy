@@ -18,16 +18,12 @@ The visible options are `NEW GAME`, `CONTINUE`, `SETTINGS`, `CREDITS`, and `QUIT
 
 1. Pull the binary assets with `git lfs pull`.
 2. Open `MyProject.uproject` in Unreal Engine 5.8.
-3. Press **Play** from the startup level, `Content/UI/MainMenu/L_MainMenu`.
-   If another level is open, open `L_MainMenu` from the Content Browser first.
+3. In the Content Browser, open `Content/UI/MainMenu/L_MainMenu` and press **Play**.
 
 The Level Blueprint creates `WBP_MainMenu` for the local player on **BeginPlay**,
 adds it to the viewport, shows the mouse cursor, and sets input to **UI Only**.
 The demo buttons broadcast their Blueprint events. Game actions are delegated to
 the system that binds those events.
-
-This branch sets both **Editor Startup Map** and **Game Default Map** to
-`L_MainMenu` under **Project Settings → Maps & Modes**.
 
 To move the demo into another checkout, right-click `L_MainMenu` and select
 **Asset Actions → Migrate**. Keep the widget and background texture selected in
