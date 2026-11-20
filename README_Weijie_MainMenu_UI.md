@@ -4,7 +4,8 @@ This contribution adds the first reusable English main menu for Duke of Burgundy
 
 ## What was added
 
-- Responsive English main menu widget: `/Game/UI/MainMenu/WBP_MainMenu`
+- Responsive English main menu HUD widget: `/Game/UI/MainMenu/WBP_MainMenu`
+- Playable menu demo level: `/Game/UI/MainMenu/L_MainMenu`
 - Renaissance castle background texture: `/Game/UI/Art/T_MainMenu_Background`
 - Dark translucent menu panel for readable text
 - English labels, tooltips, subtitle, and version text
@@ -12,6 +13,21 @@ This contribution adds the first reusable English main menu for Duke of Burgundy
 - Five public Blueprint event dispatchers
 
 The visible options are `NEW GAME`, `CONTINUE`, `SETTINGS`, `CREDITS`, and `QUIT`.
+
+## Run the demo
+
+1. Pull the binary assets with `git lfs pull`.
+2. Open `MyProject.uproject` in Unreal Engine 5.8.
+3. In the Content Browser, open `Content/UI/MainMenu/L_MainMenu` and press **Play**.
+
+The Level Blueprint creates `WBP_MainMenu` for the local player on **BeginPlay**,
+adds it to the viewport, shows the mouse cursor, and sets input to **UI Only**.
+The demo buttons broadcast their Blueprint events. Game actions are delegated to
+the system that binds those events.
+
+To move the demo into another checkout, right-click `L_MainMenu` and select
+**Asset Actions → Migrate**. Keep the widget and background texture selected in
+the asset report and choose the destination project's `Content` folder.
 
 ## Public click interfaces
 
@@ -25,7 +41,7 @@ The visible options are `NEW GAME`, `CONTINUE`, `SETTINGS`, `CREDITS`, and `QUIT
 
 Each button's `OnClicked` event is already connected to its matching dispatcher. Other systems should bind to these dispatchers instead of editing the internal button graph.
 
-## Integration
+## Integrate with gameplay
 
 1. Create `WBP_MainMenu` from the Player Controller, HUD, or a dedicated menu level.
 2. Add the created widget to the viewport.
@@ -56,6 +72,7 @@ Begin Play
 
 ## Files
 
+- `Content/UI/MainMenu/L_MainMenu.umap`
 - `Content/UI/MainMenu/WBP_MainMenu.uasset`
 - `Content/UI/Art/T_MainMenu_Background.uasset`
 - `Content/UI/Art_Source/MainMenu_Background.png`
