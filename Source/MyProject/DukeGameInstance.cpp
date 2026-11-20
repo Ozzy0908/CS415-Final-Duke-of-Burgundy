@@ -110,12 +110,17 @@ namespace DukeMenu
 void UDukeGameInstance::StartGameInstance()
 {
     Super::StartGameInstance();
+}
+
+void UDukeGameInstance::OnStart()
+{
+    Super::OnStart();
     if (FParse::Param(FCommandLine::Get(), TEXT("DukeMenuSmokeTest")))
     {
-        GetTimerManager().SetTimerForNextTick(FTimerDelegate::CreateUObject(this, &UDukeGameInstance::RunSmokeTest));
+        RunSmokeTest();
         return;
     }
-    GetTimerManager().SetTimerForNextTick(FTimerDelegate::CreateUObject(this, &UDukeGameInstance::ShowMainMenu));
+    ShowMainMenu();
 }
 
 void UDukeGameInstance::RunSmokeTest()
@@ -139,10 +144,16 @@ void UDukeGameInstance::RunSmokeTest()
 
 void UDukeGameInstance::ShowMainMenu()
 {
-    if (!GetGameViewportClient() || MenuWidget.IsValid()) return;
+    if (MenuWidget.IsValid()) return;
+    if (!GetGameViewportClient())
+    {
+        UE_LOG(LogTemp, Error, TEXT("Main menu was not shown because the game viewport is unavailable."));
+        return;
+    }
     TSharedRef<DukeMenu::SMainMenu> NewMenu = SNew(DukeMenu::SMainMenu, this);
     MenuWidget = NewMenu;
     GetGameViewportClient()->AddViewportWidgetContent(NewMenu, 10000);
+    UE_LOG(LogTemp, Display, TEXT("Duke main menu added to the game viewport."));
     if (APlayerController* PC = GetFirstLocalPlayerController())
     {
         PC->SetShowMouseCursor(true);

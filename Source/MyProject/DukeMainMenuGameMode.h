@@ -11,4 +11,7 @@ class MYPROJECT_API ADukeMainMenuGameMode : public AGameModeBase
 
 public:
     ADukeMainMenuGameMode();
+
+protected:
+    virtual void HandleStartingNewPlayer_Implementation(APlayerController* NewPlayer) override;
 };

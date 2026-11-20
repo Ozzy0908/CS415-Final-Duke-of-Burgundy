@@ -13,6 +13,7 @@ class MYPROJECT_API UDukeGameInstance : public UGameInstance
 
 public:
     virtual void StartGameInstance() override;
+    virtual void OnStart() override;
     virtual void Shutdown() override;
 
     void StartNewGame();
