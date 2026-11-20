@@ -1,5 +1,9 @@
 # Merged Integration Branch
 
+## Integrated startup flow
+
+The `merged` branch now includes a runtime English main menu backed by `UDukeGameInstance`. It provides New Game, Continue, Settings, Credits, and quit confirmation. New Game creates the `DukeOfBurgundy_Save` slot and starts the visual novel; Continue becomes available when that save exists. See `README_MENU_INTEGRATION.md` for the interface and test details.
+
 This branch combines the team's current feature branches for integration testing without replacing `main`. It is a staging branch for checking compatibility, connecting systems, and identifying incomplete work before a pull request is considered.
 
 ## Branch
