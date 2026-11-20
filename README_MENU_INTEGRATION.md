@@ -5,6 +5,8 @@ This branch adds a self-contained runtime menu flow to the merged project. All p
 ## Included
 
 - Full-screen startup menu: **NEW GAME**, **CONTINUE**, **SETTINGS**, **CREDITS**, and **QUIT**.
+- Dedicated startup map: `/Game/UI/MainMenu/L_MainMenu`; gameplay is not initialized behind the menu.
+- Dedicated `ADukeMainMenuGameMode` prevents gameplay pawns and HUDs from spawning in the menu map.
 - **NEW GAME** creates save slot `DukeOfBurgundy_Save` and opens `/Game/VisualNovelLevels/L_VisualNovel`.
 - **CONTINUE** is disabled until a valid save exists, then opens the saved map.
 - **QUIT** displays a confirmation page before closing the game.

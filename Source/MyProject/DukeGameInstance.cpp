@@ -37,6 +37,8 @@ namespace DukeMenu
             Rebuild();
         }
 
+        virtual bool SupportsKeyboardFocus() const override { return true; }
+
     private:
         TWeakObjectPtr<UDukeGameInstance> GameInstance;
         EPage Page = EPage::Main;
@@ -121,7 +123,8 @@ void UDukeGameInstance::RunSmokeTest()
     static const FString TestSlot = TEXT("DukeOfBurgundy_Automation");
     ShowMainMenu();
     UDukeSaveGame* Created = Cast<UDukeSaveGame>(UGameplayStatics::CreateSaveGameObject(UDukeSaveGame::StaticClass()));
-    bool bPassed = MenuWidget.IsValid() && Created != nullptr;
+    const FString CurrentMap = GetWorld() ? GetWorld()->GetOutermost()->GetName() : FString();
+    bool bPassed = MenuWidget.IsValid() && Created != nullptr && CurrentMap.Contains(TEXT("L_MainMenu"));
     if (Created)
     {
         Created->MapPackageName = TEXT("/Game/VisualNovelLevels/L_VisualNovel");
@@ -130,7 +133,7 @@ void UDukeGameInstance::RunSmokeTest()
         bPassed = bPassed && Loaded && Loaded->MapPackageName == Created->MapPackageName;
     }
     UGameplayStatics::DeleteGameInSlot(TestSlot, 0);
-    UE_LOG(LogTemp, Display, TEXT("DUKE_MENU_SMOKE_TEST: %s"), bPassed ? TEXT("PASS") : TEXT("FAIL"));
+    UE_LOG(LogTemp, Display, TEXT("DUKE_MENU_SMOKE_TEST: %s (startup map: %s)"), bPassed ? TEXT("PASS") : TEXT("FAIL"), *CurrentMap);
     FPlatformMisc::RequestExitWithStatus(true, bPassed ? 0 : 1);
 }
 
@@ -173,7 +176,11 @@ void UDukeGameInstance::StartNewGame()
     if (!Save) return;
     Save->MapPackageName = TEXT("/Game/VisualNovelLevels/L_VisualNovel");
     Save->SavedAt = FDateTime::Now();
-    UGameplayStatics::SaveGameToSlot(Save, SaveSlot, 0);
+    if (!UGameplayStatics::SaveGameToSlot(Save, SaveSlot, 0))
+    {
+        UE_LOG(LogTemp, Error, TEXT("Unable to create save slot '%s'; New Game was not started."), *SaveSlot);
+        return;
+    }
     HideMainMenu();
     UGameplayStatics::OpenLevel(this, FName(*Save->MapPackageName));
 }
